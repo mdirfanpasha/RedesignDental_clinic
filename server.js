@@ -4,6 +4,7 @@ import path from 'path';
 import zlib from 'zlib';
 import { fileURLToPath } from 'url';
 import { verifyRecaptcha } from './lib/verifyRecaptcha.js';
+import { getDb, classifyStaleLeadsAndExpire } from './lib/db/leadsDb.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -111,6 +112,7 @@ const CLEAN_ROUTES = {
   '/terms':     'terms.html',
   '/cookies':   'cookies.html',
   '/licenses':  'licenses.html',
+  '/admin/leads': 'admin/leads.html',
 };
 
 // ─── Legacy .html & Duplicate Route 301 Redirects ──────────────────────────
@@ -267,7 +269,7 @@ const server = http.createServer(async (req, res) => {
 
   // CORS headers
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
   if (req.method === 'OPTIONS') {
@@ -276,7 +278,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Helper to wrap Node http res with status().json()
+  // Helper to wrap Node http res with status().json().send()
   function wrapResponse(nodeRes) {
     nodeRes.status = function (statusCode) {
       this.statusCode = statusCode;
@@ -289,7 +291,49 @@ const server = http.createServer(async (req, res) => {
       this.end(JSON.stringify(data));
       return this;
     };
+    nodeRes.send = function (data) {
+      this.end(data);
+      return this;
+    };
     return nodeRes;
+  }
+
+  const reqPathOnly = (req.url || '/').split('?')[0];
+
+  // ── Lead Capture, Consent, Analytics & Admin API Routes ──────────────────
+  const apiRouteMap = {
+    '/api/leads/session': './api/leads/session.js',
+    '/api/leads/partial': './api/leads/partial.js',
+    '/api/leads/withdraw': './api/leads/withdraw.js',
+    '/api/leads/whatsapp-capture': './api/leads/whatsapp-capture.js',
+    '/api/analytics/event': './api/analytics/event.js',
+    '/api/admin/login': './api/admin/login.js',
+    '/api/admin/logout': './api/admin/logout.js',
+    '/api/admin/me': './api/admin/me.js',
+    '/api/admin/leads': './api/admin/leads.js',
+    '/api/admin/export': './api/admin/export.js',
+  };
+
+  if (apiRouteMap[reqPathOnly] || reqPathOnly.startsWith('/api/admin/leads/')) {
+    try {
+      if (['POST', 'PATCH', 'PUT'].includes(req.method)) {
+        req.body = await parseJsonBody(req);
+      }
+      if (reqPathOnly.startsWith('/api/admin/leads/')) {
+        const idPart = reqPathOnly.slice('/api/admin/leads/'.length);
+        req.params = { id: decodeURIComponent(idPart) };
+        const { default: handler } = await import('./api/admin/lead-detail.js');
+        await handler(req, wrapResponse(res));
+      } else {
+        const { default: handler } = await import(apiRouteMap[reqPathOnly]);
+        await handler(req, wrapResponse(res));
+      }
+    } catch (err) {
+      const code = err.statusCode || 500;
+      res.writeHead(code, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: err.message || 'Unable to process request' }));
+    }
+    return;
   }
 
   // ── Handle Booking / Appointments / Callback / Contact API Routes ────────
@@ -437,7 +481,17 @@ const server = http.createServer(async (req, res) => {
   // ── Step 2: Serve clean routes → mapped HTML files ────────────────────────
   const normalizedPath = urlPath.length > 1 ? urlPath.replace(/\/$/, '') : urlPath;
 
+  if (normalizedPath === '/admin') {
+    res.writeHead(302, { Location: '/admin/leads' });
+    res.end();
+    return;
+  }
+
   if (CLEAN_ROUTES[normalizedPath]) {
+    if (normalizedPath.startsWith('/admin')) {
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    }
     const filePath = path.join(__dirname, CLEAN_ROUTES[normalizedPath]);
     serveFile(req, res, filePath);
     return;
@@ -485,6 +539,19 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
+  try {
+    getDb();
+    classifyStaleLeadsAndExpire();
+    setInterval(() => {
+      try {
+        classifyStaleLeadsAndExpire();
+      } catch (e) {
+        console.warn('[LeadsDB Sweeper]', e.message);
+      }
+    }, 5 * 60 * 1000).unref();
+  } catch (err) {
+    console.warn('[LeadsDB Init Warning]', err.message);
+  }
   console.log(`[Security Hardened] Redesign Clinics server running at http://localhost:${PORT}`);
   console.log('Clean URL routing & HTTP Security Headers active.');
 });

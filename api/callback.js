@@ -21,6 +21,8 @@ import { formRateLimiter } from '../lib/security/rateLimiter.js';
 import { verifyRecaptcha } from '../lib/verifyRecaptcha.js';
 import { generateReferenceId, checkDuplicateSubmission, saveBookingRecord, updateNotificationStatus } from '../lib/storage/bookings.js';
 import { sendCallbackWhatsAppNotification } from '../lib/notifications/whatsapp.js';
+import { markLeadSubmitted, hashIp, CONSENT_VERSION, CONSENT_TEXT } from '../lib/db/leadsDb.js';
+import { verifyFormSessionToken } from '../lib/security/formSession.js';
 
 export default async function handler(req, res) {
   // 1. HTTP Method Enforcement
@@ -69,7 +71,7 @@ export default async function handler(req, res) {
     // 5. Zod Schema Validation
     const parseResult = callbackPayloadSchema.safeParse(rawBody);
     if (!parseResult.success) {
-      const firstError = parseResult.error.errors[0]?.message || 'Invalid input data';
+      const firstError = parseResult.error.issues?.[0]?.message || parseResult.error.errors?.[0]?.message || 'Invalid input data';
       return res.status(400).json({ success: false, error: firstError });
     }
 
@@ -104,10 +106,33 @@ export default async function handler(req, res) {
       });
     }
 
-    // 8. Save Callback Record (Save-Before-Send)
+    // 8. Save Callback Record (Save-Before-Send + Central Lead Lifecycle Sync)
+    const formSessionId = verifyFormSessionToken(validData.formSessionToken);
     const referenceId = generateReferenceId('callback');
-    const callbackRecord = {
+    const leadRecord = markLeadSubmitted({
+      formSessionId,
       referenceId,
+      fullName: cleanName,
+      mobileNumber: cleanPhone,
+      email: cleanEmail,
+      formType: 'callback',
+      leadSource: 'website_form',
+      originatingPage: sanitizeText(validData.originatingPage || '/', 300),
+      serviceInterest: cleanReason,
+      preferredTime: cleanPreferredTime,
+      message: cleanMessage,
+      consentGranted: Boolean(validData.consentGranted),
+      consentTimestamp: validData.consentTimestamp || null,
+      consentVersion: validData.consentVersion || CONSENT_VERSION,
+      consentText: CONSENT_TEXT,
+      whatsappStatus: 'pending',
+      utm: validData.utm || {},
+      ipHash: hashIp(remoteIp)
+    });
+
+    const finalRefId = leadRecord?.lead_id || referenceId;
+    const callbackRecord = {
+      referenceId: finalRefId,
       type: 'callback',
       name: cleanName,
       phone: cleanPhone,
@@ -120,22 +145,22 @@ export default async function handler(req, res) {
     };
 
     saveBookingRecord(callbackRecord);
-    console.log(`[Callback API] Callback requested (${referenceId}) for ${maskName(cleanName)} (${maskPhone(cleanPhone)})`);
+    console.log(`[Callback API] Callback requested (${finalRefId}) for ${maskName(cleanName)} (${maskPhone(cleanPhone)})`);
 
     // 9. Automatic WhatsApp Notification to Clinic/Doctor
     try {
       const waResult = await sendCallbackWhatsAppNotification(callbackRecord);
       const status = waResult.success ? 'sent' : 'failed';
-      updateNotificationStatus(referenceId, status, waResult.results);
+      updateNotificationStatus(finalRefId, status, waResult.results);
     } catch (waErr) {
       console.error('[Callback API] WhatsApp notification dispatch error');
-      updateNotificationStatus(referenceId, 'failed', [{ error: 'Notification delivery failed' }]);
+      updateNotificationStatus(finalRefId, 'failed', [{ error: 'Notification delivery failed' }]);
     }
 
     // 10. Sanitized Success Response
     return res.status(200).json({
       success: true,
-      referenceId: referenceId,
+      referenceId: finalRefId,
       message: 'Your callback request has been received. Our team will contact you shortly.'
     });
 

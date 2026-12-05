@@ -867,10 +867,15 @@
                         ? window.RecaptchaWidget.execute('direct_booking')
                         : Promise.resolve('direct_booking_token');
 
+                    var meta = (window.RedesignLeadTracker && typeof window.RedesignLeadTracker.getSubmissionMeta === 'function')
+                        ? window.RedesignLeadTracker.getSubmissionMeta(form)
+                        : {};
+
                     tokenPromise.then(function (token) {
                         return fetch('/api/appointments', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
+                            credentials: 'same-origin',
                             body: JSON.stringify({
                                 name: name,
                                 phone: phone,
@@ -881,7 +886,13 @@
                                 customMsg: notes,
                                 token: token,
                                 clinic_hp: hpValue,
-                                _timer: _pageLoadTime
+                                _timer: _pageLoadTime,
+                                formSessionToken: meta.formSessionToken || '',
+                                consentGranted: Boolean(meta.consentGranted),
+                                consentTimestamp: meta.consentTimestamp || '',
+                                consentVersion: meta.consentVersion || '',
+                                originatingPage: meta.originatingPage || '/booking',
+                                utm: meta.utm || {}
                             })
                         });
                     })
@@ -889,6 +900,9 @@
                         .then(function (data) {
                             if (btn) { btn.disabled = false; btn.querySelector('span').textContent = 'Confirm Appointment Request'; }
                             if (data.success) {
+                                if (window.RedesignLeadTracker && typeof window.RedesignLeadTracker.markSubmitted === 'function') {
+                                    window.RedesignLeadTracker.markSubmitted(form);
+                                }
                                 if (msgBox) {
                                     msgBox.style.display = 'block';
                                     msgBox.style.background = '#dcfce7';

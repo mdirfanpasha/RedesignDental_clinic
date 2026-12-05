@@ -303,7 +303,9 @@
     });
   }
 
-  // ── Form Submission & Temporary WhatsApp Integration ───────────────────────
+  // ── Form Submission, Central Lead Persistence & WhatsApp Integration ───────
+  var _aptPageInitTime = Date.now();
+
   function initFormSubmission(form) {
     var errorBox = document.getElementById('apt-page-error-box');
 
@@ -324,7 +326,7 @@
       var customMsg = (document.getElementById('apt-page-custom-msg') ? document.getElementById('apt-page-custom-msg').value : '').trim();
 
       // 1. Name validation
-      if (!name) {
+      if (!name || name.length < 2) {
         showError(t('apt.errName', 'Please enter your full name.'));
         document.getElementById('apt-page-name').focus();
         return;
@@ -369,21 +371,73 @@
         additionalMsg: customMsg && reason !== 'Custom Message' ? customMsg : 'Not provided'
       };
 
-      // Launch Predefined WhatsApp Message
-      triggerWhatsAppAppointment(formData);
+      var submitBtn = document.getElementById('apt-page-submit-btn');
+      var btnSpan = submitBtn ? submitBtn.querySelector('span') : null;
+      var origLabel = btnSpan ? btnSpan.textContent : '';
+      if (submitBtn) submitBtn.disabled = true;
 
-      // Show On-Page Success View
-      var formView = document.getElementById('apt-page-form-view');
-      var successView = document.getElementById('apt-page-success-view');
-      if (formView && successView) {
-        formView.style.display = 'none';
-        successView.style.display = 'block';
-        var successText = document.getElementById('apt-page-success-text');
-        if (successText) {
-          var serviceDetails = service ? ' for <strong>' + escapeHtml(service) + '</strong>' : '';
-          successText.innerHTML = 'Thank you, <strong>' + escapeHtml(name) + '</strong>!<br/>Your appointment request' + serviceDetails + ' on <strong>' + escapeHtml(dateStr) + ' (' + escapeHtml(selectedTimeSlot) + ')</strong> has been prepared and opened in WhatsApp for confirmation by Redesign Dental Clinics.';
+      var meta = window.RedesignLeadTracker ? window.RedesignLeadTracker.getSubmissionMeta(form) : {};
+      var tokenPromise = (window.RecaptchaWidget && typeof window.RecaptchaWidget.execute === 'function')
+        ? window.RecaptchaWidget.execute('appointment_page')
+        : Promise.resolve('__unavailable__');
+
+      tokenPromise.then(function (token) {
+        return fetch('/api/appointments', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({
+            name: name,
+            phone: phone,
+            email: email,
+            doctor: selectedDoctor || '',
+            reason: service || reason || 'General Consultation',
+            customMsg: customMsg || '',
+            date: dateVal,
+            time: selectedTimeSlot,
+            token: token,
+            _timer: _aptPageInitTime,
+            formSessionToken: meta.formSessionToken || '',
+            consentGranted: Boolean(meta.consentGranted),
+            consentTimestamp: meta.consentTimestamp || '',
+            consentVersion: meta.consentVersion || '',
+            originatingPage: meta.originatingPage || window.location.pathname || '/appointment',
+            utm: meta.utm || {}
+          })
+        });
+      })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { success: true }; })
+      .then(function (apiRes) {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnSpan && origLabel) btnSpan.textContent = origLabel;
+
+        if (apiRes && apiRes.success === false && apiRes.error) {
+          showError(apiRes.error);
+          return;
         }
-      }
+
+        if (window.RedesignLeadTracker) {
+          window.RedesignLeadTracker.markSubmitted(form);
+        }
+
+        // Launch Predefined WhatsApp Message
+        triggerWhatsAppAppointment(formData);
+
+        // Show On-Page Success View
+        var formView = document.getElementById('apt-page-form-view');
+        var successView = document.getElementById('apt-page-success-view');
+        if (formView && successView) {
+          formView.style.display = 'none';
+          successView.style.display = 'block';
+          var successText = document.getElementById('apt-page-success-text');
+          if (successText) {
+            var serviceDetails = service ? ' for <strong>' + escapeHtml(service) + '</strong>' : '';
+            var refBadge = (apiRes && apiRes.referenceId) ? ' (Ref: <strong>' + escapeHtml(apiRes.referenceId) + '</strong>)' : '';
+            successText.innerHTML = 'Thank you, <strong>' + escapeHtml(name) + '</strong>!' + refBadge + '<br/>Your appointment request' + serviceDetails + ' on <strong>' + escapeHtml(dateStr) + ' (' + escapeHtml(selectedTimeSlot) + ')</strong> has been saved and prepared in WhatsApp for confirmation by Redesign Dental Clinics.';
+          }
+        }
+      });
     });
 
     function showError(msg) {

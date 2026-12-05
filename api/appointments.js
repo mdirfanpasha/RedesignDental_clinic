@@ -21,6 +21,8 @@ import { formRateLimiter } from '../lib/security/rateLimiter.js';
 import { verifyRecaptcha } from '../lib/verifyRecaptcha.js';
 import { generateReferenceId, checkDuplicateSubmission, saveBookingRecord, updateNotificationStatus } from '../lib/storage/bookings.js';
 import { sendAppointmentWhatsAppNotification } from '../lib/notifications/whatsapp.js';
+import { markLeadSubmitted, hashIp, CONSENT_VERSION, CONSENT_TEXT } from '../lib/db/leadsDb.js';
+import { verifyFormSessionToken } from '../lib/security/formSession.js';
 
 export default async function handler(req, res) {
   // 1. HTTP Method Enforcement
@@ -107,10 +109,35 @@ export default async function handler(req, res) {
       });
     }
 
-    // 8. Save Booking Record (Safe Save-Before-Send)
+    // 8. Save Booking Record (Safe Save-Before-Send + Central Lead Lifecycle Sync)
+    const formSessionId = verifyFormSessionToken(validData.formSessionToken);
     const referenceId = generateReferenceId('appointment');
-    const appointmentRecord = {
+    const leadRecord = markLeadSubmitted({
+      formSessionId,
       referenceId,
+      fullName: cleanName,
+      mobileNumber: cleanPhone,
+      email: cleanEmail,
+      formType: 'appointment',
+      leadSource: 'website_form',
+      originatingPage: sanitizeText(validData.originatingPage || '/appointment', 300),
+      serviceInterest: cleanReason,
+      preferredDoctor: cleanDoctor,
+      preferredDate: cleanDate,
+      preferredTime: cleanTime,
+      message: cleanCustomMsg,
+      consentGranted: Boolean(validData.consentGranted),
+      consentTimestamp: validData.consentTimestamp || null,
+      consentVersion: validData.consentVersion || CONSENT_VERSION,
+      consentText: CONSENT_TEXT,
+      whatsappStatus: 'pending',
+      utm: validData.utm || {},
+      ipHash: hashIp(remoteIp)
+    });
+
+    const finalRefId = leadRecord?.lead_id || referenceId;
+    const appointmentRecord = {
+      referenceId: finalRefId,
       type: 'appointment',
       name: cleanName,
       phone: cleanPhone,
@@ -125,22 +152,22 @@ export default async function handler(req, res) {
     };
 
     saveBookingRecord(appointmentRecord);
-    console.log(`[Appointments API] Appointment booked (${referenceId}) for ${maskName(cleanName)} (${maskPhone(cleanPhone)})`);
+    console.log(`[Appointments API] Appointment booked (${finalRefId}) for ${maskName(cleanName)} (${maskPhone(cleanPhone)})`);
 
     // 9. Automatic WhatsApp Notification to Clinic/Doctor
     try {
       const waResult = await sendAppointmentWhatsAppNotification(appointmentRecord);
       const status = waResult.success ? 'sent' : 'failed';
-      updateNotificationStatus(referenceId, status, waResult.results);
+      updateNotificationStatus(finalRefId, status, waResult.results);
     } catch (waErr) {
       console.error('[Appointments API] WhatsApp notification dispatch error');
-      updateNotificationStatus(referenceId, 'failed', [{ error: 'Notification delivery failed' }]);
+      updateNotificationStatus(finalRefId, 'failed', [{ error: 'Notification delivery failed' }]);
     }
 
     // 10. Sanitized Success Response
     return res.status(200).json({
       success: true,
-      referenceId: referenceId,
+      referenceId: finalRefId,
       message: 'Your appointment request has been received. Our team will contact you shortly to confirm your booking.'
     });
 

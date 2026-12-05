@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Lead &amp; Conversion Dashboard | Redesign Dental Clinics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/admin-leads.css?v=20261202lc" />
+</head>
+<body>
+  <!-- Login View -->
+  <main id="admin-login-view" class="adm-login-wrap" style="display: none;">
+    <div class="adm-login-card">
+      <div class="adm-brand-pill">Redesign Dental Clinics</div>
+      <h1>Lead &amp; Conversion Admin</h1>
+      <p class="adm-login-sub">Authorized clinic staff access only. Protected by server-side sessions and rate limiting.</p>
+      <div id="adm-login-error" class="adm-alert is-error" style="display: none;"></div>
+      <form id="adm-login-form" autocomplete="on">
+        <div class="adm-field">
+          <label for="adm-username">Username</label>
+          <input type="text" id="adm-username" name="username" required autocomplete="username" placeholder="Enter admin username" />
+        </div>
+        <div class="adm-field">
+          <label for="adm-password">Password</label>
+          <input type="password" id="adm-password" name="password" required autocomplete="current-password" placeholder="Enter password" />
+        </div>
+        <button type="submit" id="adm-login-btn" class="adm-btn-primary">Sign In to Dashboard</button>
+      </form>
+      <a href="/" class="adm-back-link">&larr; Return to public website</a>
+    </div>
+  </main>
+
+  <!-- Authenticated Dashboard View -->
+  <div id="admin-dashboard-view" class="adm-shell" style="display: none;">
+    <header class="adm-topbar">
+      <div class="adm-topbar-left">
+        <span class="adm-logo-dot"></span>
+        <div>
+          <div class="adm-topbar-title">Redesign Dental Clinics — Lead &amp; Conversion Hub</div>
+          <div class="adm-topbar-sub">Private Clinical Enquiry, Consent &amp; Follow-up Management</div>
+        </div>
+      </div>
+      <div class="adm-topbar-right">
+        <span id="adm-followup-alert" class="adm-alert-badge" style="display: none;">0 Follow-ups Due</span>
+        <span id="adm-user-badge" class="adm-user-pill">admin</span>
+        <button type="button" id="adm-refresh-btn" class="adm-btn-outline">Refresh</button>
+        <button type="button" id="adm-export-btn" class="adm-btn-outline">Export CSV</button>
+        <button type="button" id="adm-logout-btn" class="adm-btn-danger-outline">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="adm-main">
+      <!-- Top View Switcher: Leads vs Analytics & Follow-ups -->
+      <div class="adm-view-switcher">
+        <button type="button" class="adm-view-tab is-active" data-panel="leads">Leads &amp; Follow-ups</button>
+        <button type="button" class="adm-view-tab" data-panel="reports">Analytics &amp; Conversion Reports</button>
+      </div>
+
+      <!-- KPI Overview (Identified Leads vs Anonymous Activity kept strictly separate) -->
+      <section class="adm-kpi-section">
+        <div class="adm-section-head">
+          <h2>Identified Leads Overview</h2>
+          <span class="adm-note">Only submitted enquiries, WhatsApp callback shares, and explicitly consented abandoned/in-progress enquiries</span>
+        </div>
+        <div class="adm-kpi-grid" id="adm-lead-kpis"></div>
+
+        <div class="adm-section-head" style="margin-top: 20px;">
+          <h2>Anonymous Website Activity</h2>
+          <span class="adm-note">Click &amp; visit counts are anonymous engagement signals, never counted as confirmed enquiries</span>
+        </div>
+        <div class="adm-kpi-grid is-anon" id="adm-anon-kpis"></div>
+      </section>
+
+      <!-- PANEL 1: LEADS TABLE & MANAGEMENT -->
+      <section id="adm-panel-leads" class="adm-panel">
+        <!-- Category Tabs -->
+        <div class="adm-tabs" id="adm-category-tabs" role="tablist">
+          <button type="button" class="adm-tab is-active" data-tab="all">All Leads</button>
+          <button type="button" class="adm-tab" data-tab="new">New Leads</button>
+          <button type="button" class="adm-tab" data-tab="abandoned">Abandoned Enquiries</button>
+          <button type="button" class="adm-tab" data-tab="submitted">Submitted Enquiries</button>
+          <button type="button" class="adm-tab" data-tab="contacted">Contacted</button>
+          <button type="button" class="adm-tab" data-tab="appointments">Appointments Booked</button>
+          <button type="button" class="adm-tab" data-tab="converted">Converted</button>
+          <button type="button" class="adm-tab" data-tab="not_interested">Not Interested</button>
+          <button type="button" class="adm-tab is-audit" data-tab="withdrawn_expired">Withdrawn / Expired (Audit)</button>
+        </div>
+
+        <!-- Filters Bar -->
+        <div class="adm-filters">
+          <input type="search" id="adm-search" class="adm-input" placeholder="Search Lead ID, name, or mobile..." />
+          <select id="adm-filter-form" class="adm-select">
+            <option value="">All Form Types</option>
+            <option value="appointment">Appointment</option>
+            <option value="callback">Callback</option>
+            <option value="contact">Contact</option>
+            <option value="whatsapp_capture">WhatsApp Capture</option>
+          </select>
+          <select id="adm-filter-source" class="adm-select">
+            <option value="">All Sources</option>
+            <option value="website_form">Website Form</option>
+            <option value="abandoned_capture">Abandoned Capture</option>
+            <option value="whatsapp_capture">WhatsApp Capture</option>
+          </select>
+          <select id="adm-filter-status" class="adm-select">
+            <option value="">All Statuses</option>
+            <option value="New">New</option>
+            <option value="Abandoned Enquiry">Abandoned Enquiry</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Follow-up Required">Follow-up Required</option>
+            <option value="Appointment Booked">Appointment Booked</option>
+            <option value="Converted">Converted</option>
+            <option value="Not Interested">Not Interested</option>
+          </select>
+          <input type="date" id="adm-date-from" class="adm-input" title="From date" />
+          <input type="date" id="adm-date-to" class="adm-input" title="To date" />
+          <button type="button" id="adm-clear-filters" class="adm-btn-outline">Reset</button>
+        </div>
+
+        <!-- Leads Table -->
+        <div class="adm-table-wrap">
+          <table class="adm-table">
+            <thead>
+              <tr>
+                <th>Lead ID</th>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Source</th>
+                <th>Page</th>
+                <th>Created</th>
+                <th>Last Activity</th>
+                <th>Consent</th>
+                <th>Status</th>
+                <th>Follow-up</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adm-leads-tbody"></tbody>
+          </table>
+          <div id="adm-empty-state" class="adm-empty" style="display: none;">No leads match the selected filters.</div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: ANALYTICS & CONVERSION REPORTS -->
+      <section id="adm-panel-reports" class="adm-panel" style="display: none;">
+        <div class="adm-reports-grid">
+          <div class="adm-card">
+            <h3>Conversion Rates &amp; Funnel</h3>
+            <div id="adm-rates-box" class="adm-rates-list"></div>
+          </div>
+          <div class="adm-card">
+            <h3>Lead Source Distribution</h3>
+            <div id="adm-source-dist" class="adm-bars-list"></div>
+          </div>
+          <div class="adm-card">
+            <h3>Most Popular Service Pages</h3>
+            <div id="adm-popular-services" class="adm-list-table"></div>
+          </div>
+          <div class="adm-card">
+            <h3>Upcoming &amp; Overdue Follow-ups</h3>
+            <div id="adm-followups-panel" class="adm-list-table"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Lead Details Drawer -->
+  <aside id="adm-detail-drawer" class="adm-drawer" aria-hidden="true">
+    <div class="adm-drawer-backdrop" id="adm-drawer-backdrop"></div>
+    <div class="adm-drawer-panel" role="dialog" aria-modal="true" aria-label="Lead Details">
+      <div class="adm-drawer-header">
+        <div>
+          <span id="adm-det-id" class="adm-det-id">RDC-...</span>
+          <h2 id="adm-det-name">Lead Details</h2>
+        </div>
+        <button type="button" id="adm-drawer-close" class="adm-close-btn" aria-label="Close details">&times;</button>
+      </div>
+      <div id="adm-drawer-body" class="adm-drawer-body"></div>
+    </div>
+  </aside>
+
+  <script src="/assets/js/admin-leads.js?v=20261202lc"></script>
+</body>
+</html>
+

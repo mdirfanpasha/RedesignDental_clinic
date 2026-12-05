@@ -11,3 +11,5 @@ drvideo/
 .env*
 *.bak
 lighthouse-*.json
+data/leads.db
+data/leads.db-*

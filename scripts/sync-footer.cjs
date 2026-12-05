@@ -28,7 +28,7 @@ function getAllHtmlFiles() {
       const fullPath = path.join(dir, entry.name);
       if (entry.isDirectory()) {
         // Skip ignored directories
-        if (!['node_modules', '.git', '.vercel', 'scratch'].includes(entry.name)) {
+        if (!['node_modules', '.git', '.vercel', 'scratch', 'admin'].includes(entry.name)) {
           walk(fullPath);
         }
       } else if (entry.isFile() && entry.name.endsWith('.html')) {
