@@ -1,6 +1,6 @@
 import http from 'http';
 
-const routes = ['/', '/about', '/services', '/gallery', '/blog', '/contact', '/privacy', '/terms', '/cookies', '/licenses'];
+const routes = ['/', '/about', '/services', '/gallery', '/blog', '/contact', '/international-patients', '/privacy', '/terms', '/cookies', '/licenses'];
 
 function checkRoute(path) {
   return new Promise((resolve) => {

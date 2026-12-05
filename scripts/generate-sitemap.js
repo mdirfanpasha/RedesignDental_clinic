@@ -15,6 +15,7 @@ const urls = [
   '/gallery',
   '/blog',
   '/contact',
+  '/international-patients',
   '/booking',
   '/appointment',
   '/privacy',

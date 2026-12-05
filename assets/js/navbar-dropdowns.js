@@ -16,7 +16,26 @@
   var closeTimers = {};
   var HEADER_OFFSET = 105;
 
+  function syncActiveNavState() {
+    var path = (window.location.pathname || '/').replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+    if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
+    if (!path) path = '/';
+
+    document.querySelectorAll('.navbar_menu .navbar_link, .footer_menu .footer-menu_link').forEach(function (link) {
+      var href = (link.getAttribute('href') || '').split('#')[0];
+      if (!href || href.indexOf('http') === 0 || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
+      if (href === path) {
+        link.classList.add('w--current');
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.classList.remove('w--current');
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
   function initNavbarDropdowns() {
+    syncActiveNavState();
     var dropdowns = document.querySelectorAll('.rc-nav-dropdown');
 
     dropdowns.forEach(function (dd, index) {
@@ -58,28 +77,28 @@
         if (targetArrow) targetArrow.setAttribute('aria-expanded', 'false');
       }
 
-      // ── DESKTOP HOVER LISTENERS (>= 992px) ─────────────────────────────────
+      // ── DESKTOP HOVER LISTENERS (>= 1300px) ─────────────────────────────────
       dd.addEventListener('mouseenter', function () {
-        if (window.innerWidth >= 992) {
+        if (window.innerWidth >= 1300) {
           openMenu();
         }
       });
 
       dd.addEventListener('mouseleave', function () {
-        if (window.innerWidth >= 992) {
+        if (window.innerWidth >= 1300) {
           scheduleCloseMenu();
         }
       });
 
       if (listMenu) {
         listMenu.addEventListener('mouseenter', function () {
-          if (window.innerWidth >= 992) {
+          if (window.innerWidth >= 1300) {
             openMenu();
           }
         });
 
         listMenu.addEventListener('mouseleave', function () {
-          if (window.innerWidth >= 992) {
+          if (window.innerWidth >= 1300) {
             scheduleCloseMenu();
           }
         });

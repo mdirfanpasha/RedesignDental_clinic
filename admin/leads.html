@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,22 +11,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/admin-leads.css?v=20261202lc" />
 </head>
+
 <body>
   <!-- Login View -->
   <main id="admin-login-view" class="adm-login-wrap" style="display: none;">
     <div class="adm-login-card">
       <div class="adm-brand-pill">Redesign Dental Clinics</div>
       <h1>Lead &amp; Conversion Admin</h1>
-      <p class="adm-login-sub">Authorized clinic staff access only. Protected by server-side sessions and rate limiting.</p>
+      <p class="adm-login-sub">Authorized clinic staff access only. Protected by server-side sessions and rate limiting.
+      </p>
       <div id="adm-login-error" class="adm-alert is-error" style="display: none;"></div>
       <form id="adm-login-form" autocomplete="on">
         <div class="adm-field">
           <label for="adm-username">Username</label>
-          <input type="text" id="adm-username" name="username" required autocomplete="username" placeholder="Enter admin username" />
+          <input type="text" id="adm-username" name="username" required autocomplete="username"
+            placeholder="Enter admin username" />
         </div>
         <div class="adm-field">
           <label for="adm-password">Password</label>
-          <input type="password" id="adm-password" name="password" required autocomplete="current-password" placeholder="Enter password" />
+          <input type="password" id="adm-password" name="password" required autocomplete="current-password"
+            placeholder="Enter password" />
         </div>
         <button type="submit" id="adm-login-btn" class="adm-btn-primary">Sign In to Dashboard</button>
       </form>
@@ -63,13 +68,15 @@
       <section class="adm-kpi-section">
         <div class="adm-section-head">
           <h2>Identified Leads Overview</h2>
-          <span class="adm-note">Only submitted enquiries, WhatsApp callback shares, and explicitly consented abandoned/in-progress enquiries</span>
+          <span class="adm-note">Only submitted enquiries, WhatsApp callback shares, and explicitly consented
+            abandoned/in-progress enquiries</span>
         </div>
         <div class="adm-kpi-grid" id="adm-lead-kpis"></div>
 
         <div class="adm-section-head" style="margin-top: 20px;">
           <h2>Anonymous Website Activity</h2>
-          <span class="adm-note">Click &amp; visit counts are anonymous engagement signals, never counted as confirmed enquiries</span>
+          <span class="adm-note">Click &amp; visit counts are anonymous engagement signals, never counted as confirmed
+            enquiries</span>
         </div>
         <div class="adm-kpi-grid is-anon" id="adm-anon-kpis"></div>
       </section>
@@ -79,6 +86,7 @@
         <!-- Category Tabs -->
         <div class="adm-tabs" id="adm-category-tabs" role="tablist">
           <button type="button" class="adm-tab is-active" data-tab="all">All Leads</button>
+          <button type="button" class="adm-tab" data-tab="international">International Patients</button>
           <button type="button" class="adm-tab" data-tab="new">New Leads</button>
           <button type="button" class="adm-tab" data-tab="abandoned">Abandoned Enquiries</button>
           <button type="button" class="adm-tab" data-tab="submitted">Submitted Enquiries</button>
@@ -86,7 +94,8 @@
           <button type="button" class="adm-tab" data-tab="appointments">Appointments Booked</button>
           <button type="button" class="adm-tab" data-tab="converted">Converted</button>
           <button type="button" class="adm-tab" data-tab="not_interested">Not Interested</button>
-          <button type="button" class="adm-tab is-audit" data-tab="withdrawn_expired">Withdrawn / Expired (Audit)</button>
+          <button type="button" class="adm-tab is-audit" data-tab="withdrawn_expired">Withdrawn / Expired
+            (Audit)</button>
         </div>
 
         <!-- Filters Bar -->
@@ -97,13 +106,29 @@
             <option value="appointment">Appointment</option>
             <option value="callback">Callback</option>
             <option value="contact">Contact</option>
+            <option value="international">International Patient</option>
             <option value="whatsapp_capture">WhatsApp Capture</option>
           </select>
           <select id="adm-filter-source" class="adm-select">
             <option value="">All Sources</option>
             <option value="website_form">Website Form</option>
+            <option value="international_page">International Page</option>
             <option value="abandoned_capture">Abandoned Capture</option>
             <option value="whatsapp_capture">WhatsApp Capture</option>
+          </select>
+          <input type="search" id="adm-filter-country" class="adm-input" placeholder="Country..." />
+          <select id="adm-filter-treatment" class="adm-select">
+            <option value="">All Treatments</option>
+            <option value="Dental Implants">Dental Implants</option>
+            <option value="Full Mouth Rehabilitation">Full Mouth Rehabilitation</option>
+            <option value="Cosmetic Dentistry">Cosmetic Dentistry</option>
+            <option value="Smile Makeover">Smile Makeover</option>
+            <option value="Root Canal Treatment">Root Canal Treatment</option>
+            <option value="Orthodontics">Orthodontics</option>
+            <option value="Gum Treatment">Gum Treatment</option>
+            <option value="Dental Crowns and Bridges">Dental Crowns and Bridges</option>
+            <option value="Teeth Whitening">Teeth Whitening</option>
+            <option value="Other">Other</option>
           </select>
           <select id="adm-filter-status" class="adm-select">
             <option value="">All Statuses</option>
@@ -186,5 +211,5 @@
 
   <script src="/assets/js/admin-leads.js?v=20261202lc"></script>
 </body>
-</html>
 
+</html>

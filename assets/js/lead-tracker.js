@@ -17,6 +17,8 @@
   var CONSENT_VERSION = 'v1.0-2026-12';
   var CONSENT_LABEL_TEXT =
     'I agree that Redesign Dental Clinics may securely save my name and mobile number if I leave this form without submitting it, and contact me regarding this enquiry by phone or WhatsApp. This is optional. ';
+  var INTL_CONSENT_LABEL_TEXT =
+    'I agree that Redesign Dental Clinics may securely save my name and contact details if I leave this enquiry form without submitting it, so the clinic can contact me regarding this enquiry. This is optional. ';
 
   var trackerMap = new WeakMap();
   var activeTrackers = [];
@@ -136,9 +138,9 @@
 
   function isValidMobile(phone) {
     var s = String(phone || '').trim();
-    if (s.length < 10 || s.length > 20) return false;
+    if (s.length < 8 || s.length > 24) return false;
     var digits = s.replace(/\D/g, '');
-    return digits.length >= 10 && digits.length <= 15;
+    return digits.length >= 8 && digits.length <= 15;
   }
 
   // ─── Form Session Issuance ────────────────────────────────────────────────
@@ -179,7 +181,8 @@
 
     var textSpan = document.createElement('span');
     textSpan.className = 'rc-consent-text';
-    textSpan.appendChild(document.createTextNode(CONSENT_LABEL_TEXT));
+    var promptText = formType === 'international' ? INTL_CONSENT_LABEL_TEXT : CONSENT_LABEL_TEXT;
+    textSpan.appendChild(document.createTextNode(promptText));
 
     var privacyLink = document.createElement('a');
     privacyLink.href = '/privacy';
@@ -211,6 +214,7 @@
     if (!nameInput || !phoneInput) return;
 
     var serviceInput = cfg.serviceSelector ? form.querySelector(cfg.serviceSelector) : null;
+    var countryCodeInput = cfg.countryCodeSelector ? form.querySelector(cfg.countryCodeSelector) : null;
     var submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
     var insertBeforeEl = cfg.insertBeforeSelector ? form.querySelector(cfg.insertBeforeSelector) : submitBtn;
 
@@ -252,7 +256,12 @@
 
     function getCurrentContactPayload() {
       var fullName = (nameInput.value || '').trim();
-      var mobile = (phoneInput.value || '').trim();
+      var rawPhone = (phoneInput.value || '').trim();
+      var dialCode = countryCodeInput ? (countryCodeInput.value || '').trim() : '';
+      var mobile = rawPhone;
+      if (dialCode && rawPhone && rawPhone.charAt(0) !== '+') {
+        mobile = dialCode + ' ' + rawPhone;
+      }
       var serviceInterest = '';
       if (serviceInput) {
         serviceInterest = (serviceInput.value || '').trim();
@@ -359,6 +368,13 @@
 
     if (serviceInput) {
       serviceInput.addEventListener('change', function () {
+        handleFirstInteraction();
+        scheduleAutosave();
+      });
+    }
+
+    if (countryCodeInput) {
+      countryCodeInput.addEventListener('change', function () {
         handleFirstInteraction();
         scheduleAutosave();
       });
@@ -626,14 +642,26 @@
     trackEvent('page_view', { ctaLabel: document.title || '', placement: window.location.pathname });
     initGlobalClickTracking();
 
-    // 1. Homepage callback forms (Desktop + Mobile)
+    // 1. Homepage callback forms: keep hero card clean/compact without altering its height,
+    // while tracking anonymous open/start interactions cleanly.
     document.querySelectorAll('form.lead-form').forEach(function (f) {
-      attachFormTracker({
-        form: f,
+      if (trackerMap.has(f)) return;
+      trackerMap.set(f, {
         formType: 'callback',
-        nameSelector: 'input[name="name"]',
-        phoneSelector: 'input[name="phone"]',
-        insertBeforeSelector: 'button[type="submit"]'
+        formSessionToken: '',
+        consentGranted: false,
+        consentTimestamp: '',
+        consentVersion: CONSENT_VERSION,
+        submitted: false,
+        startedTracked: false
+      });
+      trackEvent('form_opened', { ctaLabel: 'callback', placement: window.location.pathname });
+      f.addEventListener('focusin', function () {
+        var st = trackerMap.get(f);
+        if (st && !st.startedTracked) {
+          st.startedTracked = true;
+          trackEvent('form_started', { ctaLabel: 'callback', placement: window.location.pathname });
+        }
       });
     });
 
@@ -673,6 +701,20 @@
         phoneSelector: '#rc-contact-phone',
         serviceSelector: '#rc-contact-subject',
         insertBeforeSelector: 'button[type="submit"]'
+      });
+    }
+
+    // 5. International Patients Enquiry form
+    var intlForm = document.getElementById('rc-intl-enquiry-form');
+    if (intlForm) {
+      attachFormTracker({
+        form: intlForm,
+        formType: 'international',
+        nameSelector: '#rc-intl-name',
+        phoneSelector: '#rc-intl-phone',
+        countryCodeSelector: '#rc-intl-country-code',
+        serviceSelector: '#rc-intl-treatment',
+        insertBeforeSelector: '#rc-intl-consent-anchor'
       });
     }
   }

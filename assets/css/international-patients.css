@@ -1,0 +1,1126 @@
+/* ==========================================================================
+   Redesign Dental Clinics — International Patients & Dental Tourism Styles
+   Strictly scoped under .international-patients-page (zero global side effects)
+   ========================================================================== */
+
+.international-patients-page h1,
+.international-patients-page h2,
+.international-patients-page h3,
+.international-patients-page h4,
+.international-patients-page p,
+.international-patients-page label,
+.international-patients-page span,
+.international-patients-page a,
+.international-patients-page li {
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+.international-patients-page .section_footer {
+  background-color: #05262a !important;
+  color: #ffffff !important;
+}
+
+.international-patients-page .section_footer .footer_info .button_primary,
+.international-patients-page .section_footer .button_primary {
+  background-color: #0d9488 !important;
+  border-color: #0d9488 !important;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.4) !important;
+}
+
+.international-patients-page .section_footer .footer_info .button_primary .button_text,
+.international-patients-page .section_footer .button_primary .button_text,
+.international-patients-page .section_footer .button_primary svg {
+  color: #ffffff !important;
+}
+
+/* ── Shared Page Helpers (scoped) ───────────────────────────────────────── */
+.international-patients-page .ip-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.international-patients-page .ip-section {
+  padding: 84px 0;
+  background-color: #ffffff;
+}
+
+.international-patients-page .ip-section.is-tinted {
+  background-color: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.international-patients-page .ip-section.is-mint {
+  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+  border-top: 1px solid #ccfbf1;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.international-patients-page .ip-section-head {
+  max-width: 780px;
+  margin: 0 auto 48px auto;
+  text-align: center;
+}
+
+.international-patients-page .ip-section-head.is-left {
+  margin-left: 0;
+  text-align: left;
+}
+
+.international-patients-page .ip-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: #f0fdfa;
+  border: 1px solid #99f6e4;
+  color: #0f766e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em !important;
+  margin-bottom: 14px;
+}
+
+.international-patients-page .ip-h2 {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #05262a;
+  margin: 0 0 14px 0;
+}
+
+.international-patients-page .ip-lead {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #475569;
+  margin: 0;
+}
+
+/* ── Section 1: Hero ────────────────────────────────────────────────────── */
+.international-patients-page .ip-hero {
+  background: linear-gradient(180deg, #05262a 0%, #08383e 100%);
+  color: #ffffff;
+  padding: 136px 0 88px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.international-patients-page .ip-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 20px;
+}
+
+.international-patients-page .ip-breadcrumb a {
+  color: #99f6e4;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.international-patients-page .ip-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.international-patients-page .ip-hero-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.international-patients-page .ip-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(13, 148, 136, 0.22);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  color: #99f6e4;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em !important;
+  margin-bottom: 18px;
+}
+
+.international-patients-page .ip-hero-title {
+  font-size: clamp(2.1rem, 3.6vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0 0 20px 0;
+}
+
+.international-patients-page .ip-hero-desc {
+  font-size: 1.06rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0 0 28px 0;
+  max-width: 600px;
+}
+
+.international-patients-page .ip-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.international-patients-page .ip-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: #0d9488;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.96rem;
+  text-decoration: none;
+  border: 1.5px solid #0d9488;
+  box-shadow: 0 8px 22px rgba(13, 148, 136, 0.35);
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.international-patients-page .ip-btn-primary:hover {
+  background: #0f766e;
+  border-color: #0f766e;
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+.international-patients-page .ip-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.96rem;
+  text-decoration: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.international-patients-page .ip-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+.international-patients-page .ip-btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #05262a;
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-decoration: none;
+  border: 1.5px solid #cbd5e1;
+  transition: all 0.25s ease;
+}
+
+.international-patients-page .ip-btn-outline-dark:hover {
+  border-color: #0d9488;
+  color: #0f766e;
+  background: #f0fdfa;
+}
+
+.international-patients-page .ip-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.international-patients-page .ip-hero-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.international-patients-page .ip-hero-media {
+  position: relative;
+}
+
+.international-patients-page .ip-hero-photo-frame {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+  aspect-ratio: 4 / 3;
+  background: #063338;
+}
+
+.international-patients-page .ip-hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.international-patients-page .ip-hero-badge-card {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  right: 18px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(5, 38, 42, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(153, 246, 228, 0.28);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.international-patients-page .ip-hero-badge-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.international-patients-page .ip-hero-badge-sub {
+  font-size: 0.82rem;
+  color: #99f6e4;
+}
+
+/* ── Section 2: Two-Column Introduction ─────────────────────────────────── */
+.international-patients-page .ip-intro-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 52px;
+  align-items: center;
+}
+
+.international-patients-page .ip-intro-img-wrap {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 20px 44px -14px rgba(5, 38, 42, 0.15);
+  aspect-ratio: 4 / 3;
+  background: #f1f5f9;
+}
+
+.international-patients-page .ip-intro-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.international-patients-page .ip-intro-copy p {
+  color: #475569;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  margin: 0 0 16px 0;
+}
+
+.international-patients-page .ip-intro-highlight {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #f0fdfa;
+  border-left: 4px solid #0d9488;
+  color: #05262a;
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+/* ── Section 3: 5 Why Consider Redesign Cards ───────────────────────────── */
+.international-patients-page .ip-why-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+.international-patients-page .ip-why-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 12px 30px -14px rgba(5, 38, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.international-patients-page .ip-why-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(13, 148, 136, 0.38);
+  box-shadow: 0 20px 40px -14px rgba(5, 38, 42, 0.18);
+}
+
+.international-patients-page .ip-why-card.is-leader {
+  grid-column: span 7;
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.international-patients-page .ip-why-card.is-feature-tall {
+  grid-column: span 5;
+}
+
+.international-patients-page .ip-why-card.is-third {
+  grid-column: span 4;
+}
+
+.international-patients-page .ip-doctor-portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  background: #f0fdfa;
+}
+
+.international-patients-page .ip-doctor-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.international-patients-page .ip-why-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #f0fdfa;
+  color: #0d9488;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ccfbf1;
+  flex-shrink: 0;
+}
+
+.international-patients-page .ip-why-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.international-patients-page .ip-why-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.international-patients-page .ip-why-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #05262a;
+  margin: 0;
+}
+
+.international-patients-page .ip-why-card p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0;
+}
+
+.international-patients-page .ip-cred-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.international-patients-page .ip-cred-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #f0fdfa;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
+}
+
+.international-patients-page .ip-inline-link {
+  color: #0d9488;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.international-patients-page .ip-inline-link:hover {
+  color: #0f766e;
+  text-decoration: underline;
+}
+
+/* ── Section 4: 12 Dental Treatments Grid ───────────────────────────────── */
+.international-patients-page .ip-treatments-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.international-patients-page .ip-treatment-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 26px -14px rgba(5, 38, 42, 0.14);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.international-patients-page .ip-treatment-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(13, 148, 136, 0.45);
+  box-shadow: 0 18px 36px -14px rgba(5, 38, 42, 0.2);
+}
+
+.international-patients-page .ip-treatment-img-wrap {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.international-patients-page .ip-treatment-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.international-patients-page .ip-treatment-card:hover .ip-treatment-img-wrap img {
+  transform: scale(1.04);
+}
+
+.international-patients-page .ip-treatment-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.international-patients-page .ip-treatment-body h3 {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: #05262a;
+  margin: 0 0 8px 0;
+}
+
+.international-patients-page .ip-treatment-body p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0 0 16px 0;
+  flex: 1;
+}
+
+.international-patients-page .ip-treatment-note {
+  margin-top: 28px;
+  text-align: center;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+/* ── Section 5: 6-Step Patient Journey ──────────────────────────────────── */
+.international-patients-page .ip-journey-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.international-patients-page .ip-step-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 12px 28px -16px rgba(5, 38, 42, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.international-patients-page .ip-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.international-patients-page .ip-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #05262a;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.international-patients-page .ip-step-card h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #05262a;
+  margin: 0;
+}
+
+.international-patients-page .ip-step-card p {
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: #475569;
+  margin: 0;
+}
+
+.international-patients-page .ip-step-disclaimer {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+/* ── Section 6: Dental Tourism in Hyderabad ─────────────────────────────── */
+.international-patients-page .ip-tourism-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 22px;
+}
+
+.international-patients-page .ip-tourism-card {
+  grid-column: span 2;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 26px -14px rgba(5, 38, 42, 0.14);
+}
+
+.international-patients-page .ip-tourism-card.is-wide {
+  grid-column: span 3;
+}
+
+.international-patients-page .ip-tourism-img-wrap {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.international-patients-page .ip-tourism-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.international-patients-page .ip-tourism-body {
+  padding: 20px;
+}
+
+.international-patients-page .ip-tourism-body h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #05262a;
+  margin: 0 0 8px 0;
+}
+
+.international-patients-page .ip-tourism-body p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
+.international-patients-page .ip-tourism-credit {
+  margin-top: 8px;
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+.international-patients-page .ip-tourism-advisory {
+  margin-top: 28px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #0d9488;
+  color: #334155;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+/* ── Section 7: Planning Your Visit ─────────────────────────────────────── */
+.international-patients-page .ip-visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: stretch;
+}
+
+.international-patients-page .ip-visit-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.international-patients-page .ip-info-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.international-patients-page .ip-info-box h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #05262a;
+  margin: 0 0 8px 0;
+}
+
+.international-patients-page .ip-info-box p,
+.international-patients-page .ip-info-box a {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.international-patients-page .ip-info-box a:hover {
+  color: #0d9488;
+  text-decoration: underline;
+}
+
+.international-patients-page .ip-visit-ctas {
+  grid-column: span 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.international-patients-page .ip-map-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  background: #e2e8f0;
+  min-height: 360px;
+  height: 100%;
+  box-shadow: 0 12px 28px -12px rgba(5, 38, 42, 0.14);
+}
+
+.international-patients-page .ip-map-frame iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+  display: block;
+}
+
+/* ── Section 8: International Patient Enquiry Form ──────────────────────── */
+.international-patients-page .ip-form-shell {
+  max-width: 920px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 24px 52px -18px rgba(5, 38, 42, 0.16);
+}
+
+.international-patients-page .ip-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
+}
+
+.international-patients-page .ip-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.international-patients-page .ip-field.is-full {
+  grid-column: span 2;
+}
+
+.international-patients-page .ip-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.international-patients-page .ip-input,
+.international-patients-page .ip-select,
+.international-patients-page .ip-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #0f172a;
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.international-patients-page .ip-input:focus,
+.international-patients-page .ip-select:focus,
+.international-patients-page .ip-textarea:focus {
+  outline: none;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+}
+
+.international-patients-page .ip-phone-group {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 8px;
+}
+
+.international-patients-page .ip-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.international-patients-page .ip-radio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.international-patients-page .ip-radio-pill input {
+  accent-color: #0d9488;
+}
+
+.international-patients-page .ip-privacy-note {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.international-patients-page .ip-privacy-note a {
+  color: #0d9488;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.international-patients-page .ip-form-error {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+.international-patients-page .ip-submit-btn {
+  margin-top: 18px;
+  width: 100%;
+  height: 52px;
+  border-radius: 12px;
+  background: #0d9488;
+  color: #ffffff;
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.28);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.international-patients-page .ip-submit-btn:hover {
+  background: #0f766e;
+  transform: translateY(-1px);
+}
+
+.international-patients-page .ip-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.international-patients-page .ip-success-panel {
+  text-align: center;
+  padding: 28px 16px;
+}
+
+.international-patients-page .ip-success-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #d1fae5;
+  color: #059669;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.international-patients-page .ip-ref-pill {
+  display: inline-block;
+  margin: 10px 0 14px 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  color: #0f766e;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+/* ── Section 9: Accessible FAQ Accordion ────────────────────────────────── */
+.international-patients-page .ip-faq-list {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.international-patients-page .ip-faq-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.international-patients-page .ip-faq-item.is-open {
+  border-color: rgba(13, 148, 136, 0.45);
+  box-shadow: 0 12px 26px -14px rgba(5, 38, 42, 0.14);
+}
+
+.international-patients-page .ip-faq-trigger {
+  width: 100%;
+  padding: 20px 24px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #05262a;
+  cursor: pointer;
+}
+
+.international-patients-page .ip-faq-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f0fdfa;
+  color: #0d9488;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 700;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.international-patients-page .ip-faq-item.is-open .ip-faq-plus {
+  background: #0d9488;
+  color: #ffffff;
+  transform: rotate(45deg);
+}
+
+.international-patients-page .ip-faq-panel {
+  display: none;
+  padding: 0 24px 20px 24px;
+  color: #475569;
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.international-patients-page .ip-faq-item.is-open .ip-faq-panel {
+  display: block;
+}
+
+/* ── Section 10: Authentic Patient Experiences ──────────────────────────── */
+.international-patients-page .ip-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.international-patients-page .ip-testimonial-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 10px 24px -14px rgba(5, 38, 42, 0.12);
+}
+
+.international-patients-page .ip-testimonial-quote {
+  color: #334155;
+  font-size: 0.95rem;
+  line-height: 1.68;
+  margin: 0;
+  flex: 1;
+}
+
+.international-patients-page .ip-testimonial-author {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: #05262a;
+}
+
+.international-patients-page .ip-testimonial-meta {
+  font-size: 0.8rem;
+  color: #0d9488;
+  font-weight: 600;
+}
+
+/* ── Scoped Responsive Breakpoints ──────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .international-patients-page .ip-hero-grid,
+  .international-patients-page .ip-intro-grid,
+  .international-patients-page .ip-visit-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .international-patients-page .ip-why-card.is-leader,
+  .international-patients-page .ip-why-card.is-feature-tall,
+  .international-patients-page .ip-why-card.is-third {
+    grid-column: span 6;
+  }
+
+  .international-patients-page .ip-why-card.is-leader {
+    grid-column: span 12;
+  }
+
+  .international-patients-page .ip-treatments-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .international-patients-page .ip-journey-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .international-patients-page .ip-tourism-card,
+  .international-patients-page .ip-tourism-card.is-wide {
+    grid-column: span 3;
+  }
+
+  .international-patients-page .ip-testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .international-patients-page .ip-hero {
+    padding: 108px 0 60px 0;
+  }
+
+  .international-patients-page .ip-section {
+    padding: 58px 0;
+  }
+
+  .international-patients-page .ip-why-grid,
+  .international-patients-page .ip-tourism-grid,
+  .international-patients-page .ip-journey-grid,
+  .international-patients-page .ip-treatments-grid,
+  .international-patients-page .ip-visit-cards,
+  .international-patients-page .ip-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .international-patients-page .ip-why-card.is-leader,
+  .international-patients-page .ip-why-card.is-feature-tall,
+  .international-patients-page .ip-why-card.is-third,
+  .international-patients-page .ip-tourism-card,
+  .international-patients-page .ip-tourism-card.is-wide,
+  .international-patients-page .ip-field.is-full,
+  .international-patients-page .ip-visit-ctas {
+    grid-column: span 1;
+  }
+
+  .international-patients-page .ip-why-card.is-leader {
+    grid-template-columns: 1fr;
+  }
+
+  .international-patients-page .ip-doctor-portrait {
+    max-width: 220px;
+  }
+
+  .international-patients-page .ip-form-shell {
+    padding: 24px 18px;
+  }
+
+  .international-patients-page .ip-phone-group {
+    grid-template-columns: 1fr;
+  }
+
+  .international-patients-page .ip-hero-actions .ip-btn-primary,
+  .international-patients-page .ip-hero-actions .ip-btn-secondary {
+    width: 100%;
+  }
+}

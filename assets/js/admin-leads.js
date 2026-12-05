@@ -78,12 +78,18 @@
     var formType = document.getElementById('adm-filter-form').value;
     var source = document.getElementById('adm-filter-source').value;
     var status = document.getElementById('adm-filter-status').value;
+    var countryEl = document.getElementById('adm-filter-country');
+    var treatmentEl = document.getElementById('adm-filter-treatment');
+    var country = countryEl ? countryEl.value.trim() : '';
+    var serviceInterest = treatmentEl ? treatmentEl.value : '';
     var dateFrom = document.getElementById('adm-date-from').value;
     var dateTo = document.getElementById('adm-date-to').value;
     if (search) params.set('search', search);
     if (formType) params.set('formType', formType);
     if (source) params.set('leadSource', source);
     if (status) params.set('status', status);
+    if (country) params.set('country', country);
+    if (serviceInterest) params.set('serviceInterest', serviceInterest);
     if (dateFrom) params.set('dateFrom', dateFrom);
     if (dateTo) params.set('dateTo', dateTo);
     return params.toString();
@@ -101,6 +107,7 @@
       { label: 'Appointments Booked', val: l.appointmentsBooked || 0 },
       { label: 'Converted Leads', val: l.convertedLeads || 0, cls: 'is-highlight' },
       { label: 'Follow-ups Due', val: l.followupsDue || 0, cls: (l.followupsOverdue > 0 ? 'is-warn' : '') },
+      { label: 'International Patients', val: l.internationalEnquiries || 0, cls: (l.internationalEnquiries > 0 ? 'is-highlight' : '') },
       { label: 'Callback Enquiries', val: l.callbackEnquiries || 0 }
     ];
 
@@ -160,12 +167,16 @@
 
     tbody.innerHTML = items
       .map(function (row) {
+        var isIntl = row.lead_type === 'International Patient' || row.form_type === 'international';
+        var intlMeta = isIntl
+          ? ' <span class="adm-pill is-submitted" style="margin-left:4px;">International' + (row.country ? ': ' + esc(row.country) : '') + '</span>'
+          : '';
         return (
           '<tr>' +
-            '<td><strong>' + esc(row.lead_id) + '</strong></td>' +
+            '<td><strong>' + esc(row.lead_id) + '</strong>' + intlMeta + '</td>' +
             '<td>' + esc(row.full_name || '—') + '</td>' +
             '<td>' + esc(row.mobile_number || '—') + '</td>' +
-            '<td>' + esc(row.form_type) + ' <span style="color:#64748b;font-size:0.74rem;">(' + esc(row.lead_source) + ')</span></td>' +
+            '<td>' + esc(row.form_type) + ' <span style="color:#64748b;font-size:0.74rem;">(' + esc(row.lead_source) + (row.preferred_contact_method ? ' · ' + esc(row.preferred_contact_method) : '') + ')</span></td>' +
             '<td>' + esc(row.originating_page) + '</td>' +
             '<td>' + fmtDate(row.created_at) + '</td>' +
             '<td>' + fmtDate(row.last_activity) + '</td>' +
@@ -309,15 +320,21 @@
 
         var detailPairs = [
           ['Full Name', lead.full_name],
+          ['Lead Type', lead.lead_type],
+          ['Country of Residence', lead.country],
+          ['City', lead.city],
           ['Mobile Number', lead.mobile_number],
           ['Email', lead.email],
+          ['Preferred Contact Method', lead.preferred_contact_method],
+          ['Time Zone', lead.timezone],
+          ['Preferred Contact Time', lead.preferred_time],
+          ['Expected Visit Period', lead.visit_period],
           ['Form Type', lead.form_type],
           ['Lead Source', lead.lead_source],
           ['Originating Page', lead.originating_page],
-          ['Service Interest', lead.service_interest],
+          ['Service / Treatment Interest', lead.service_interest],
           ['Preferred Doctor', lead.preferred_doctor],
           ['Preferred Date', lead.preferred_date],
-          ['Preferred Time', lead.preferred_time],
           ['Lifecycle State', lead.lifecycle_state],
           ['Lead Status', lead.lead_status],
           ['Created At', fmtDate(lead.created_at)],
@@ -331,10 +348,16 @@
           return pair[1] !== null && pair[1] !== undefined && String(pair[1]).trim() !== '';
         });
 
-        var quickContactHtml = !isLocked && cleanPhoneDigits
-          ? '<a href="tel:' + esc(lead.mobile_number) + '" class="adm-action-btn is-call" data-contact-method="phone">Call Lead</a>' +
-            '<a href="https://wa.me/' + esc(waNum) + '" target="_blank" rel="noopener noreferrer" class="adm-action-btn is-wa" data-contact-method="whatsapp">Open WhatsApp</a>'
-          : '';
+        var quickContactHtml = '';
+        if (!isLocked && cleanPhoneDigits) {
+          quickContactHtml +=
+            '<a href="tel:' + esc(lead.mobile_number) + '" class="adm-action-btn is-call" data-contact-method="phone">Call Lead</a>' +
+            '<a href="https://wa.me/' + esc(waNum) + '" target="_blank" rel="noopener noreferrer" class="adm-action-btn is-wa" data-contact-method="whatsapp">Open WhatsApp</a>';
+        }
+        if (!isLocked && lead.email) {
+          quickContactHtml +=
+            '<a href="mailto:' + esc(lead.email) + '?subject=' + encodeURIComponent('Redesign Dental Clinics — Enquiry ' + lead.lead_id) + '" class="adm-action-btn" data-contact-method="email">Send Email</a>';
+        }
 
         var statusButtons = !isLocked
           ? [
@@ -535,8 +558,18 @@
     searchTimer = setTimeout(loadDashboardData, 250);
   });
 
-  ['adm-filter-form', 'adm-filter-source', 'adm-filter-status', 'adm-date-from', 'adm-date-to'].forEach(function (id) {
-    document.getElementById(id).addEventListener('change', loadDashboardData);
+  var countryTimer = null;
+  var filterCountryEl = document.getElementById('adm-filter-country');
+  if (filterCountryEl) {
+    filterCountryEl.addEventListener('input', function () {
+      clearTimeout(countryTimer);
+      countryTimer = setTimeout(loadDashboardData, 250);
+    });
+  }
+
+  ['adm-filter-form', 'adm-filter-source', 'adm-filter-status', 'adm-filter-treatment', 'adm-date-from', 'adm-date-to'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('change', loadDashboardData);
   });
 
   document.getElementById('adm-clear-filters').addEventListener('click', function () {
@@ -544,6 +577,8 @@
     document.getElementById('adm-filter-form').value = '';
     document.getElementById('adm-filter-source').value = '';
     document.getElementById('adm-filter-status').value = '';
+    if (document.getElementById('adm-filter-country')) document.getElementById('adm-filter-country').value = '';
+    if (document.getElementById('adm-filter-treatment')) document.getElementById('adm-filter-treatment').value = '';
     document.getElementById('adm-date-from').value = '';
     document.getElementById('adm-date-to').value = '';
     loadDashboardData();

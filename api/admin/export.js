@@ -32,6 +32,8 @@ export default async function handler(req, res) {
     formType: q.formType || '',
     leadSource: q.leadSource || '',
     status: q.status || '',
+    country: q.country || '',
+    serviceInterest: q.serviceInterest || '',
     dateFrom: q.dateFrom || '',
     dateTo: q.dateTo || ''
   });

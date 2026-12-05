@@ -36,6 +36,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.redesigndentalclinics.com/international-patients</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.redesigndentalclinics.com/booking</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
