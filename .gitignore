@@ -6,6 +6,7 @@ node_modules/
 .vercel
 scratch/
 drvideo/
+reels/
 
 .vercel
 .env*

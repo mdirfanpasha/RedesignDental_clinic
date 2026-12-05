@@ -11061,7 +11061,7 @@ html.lang-ar textarea {
 .instagram-reels_stage {
   position: relative;
   width: 100%;
-  height: 440px;
+  height: 586px;
   overflow: hidden;
   touch-action: pan-y;
   user-select: none;
@@ -11105,7 +11105,7 @@ html.lang-ar textarea {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 310px;
+  width: 296px;
   border-radius: 22px;
   overflow: hidden;
   background: #05262a;
@@ -11135,7 +11135,7 @@ html.lang-ar textarea {
 .instagram-post_media {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   background: #05262a;
 }
@@ -11145,7 +11145,7 @@ html.lang-ar textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: center center;
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
   display: block;
@@ -11215,6 +11215,106 @@ html.lang-ar textarea {
   letter-spacing: 0.02em;
 }
 
+.instagram-post_video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.instagram-post_card.is-active.is-video-playing .instagram-post_video {
+  opacity: 1;
+}
+
+.instagram-post_card.is-video-error .instagram-post_video,
+.instagram-post_card.is-video-error .instagram-reel_sound-btn,
+.instagram-post_card.is-video-error .instagram-reel_play-badge {
+  display: none;
+}
+
+.instagram-post_card.has-reel-video.is-video-playing .instagram-post_overlay {
+  opacity: 0;
+}
+
+.instagram-reel_sound-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(5, 38, 42, 0.78);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(5, 38, 42, 0.28);
+  cursor: pointer;
+  z-index: 7;
+  opacity: 0;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.instagram-post_card.is-active .instagram-reel_sound-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.instagram-reel_sound-btn:hover,
+.instagram-reel_sound-btn.is-unmuted {
+  background: #0d9488;
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.06);
+}
+
+.instagram-reel_sound-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.instagram-reel_view-link {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(5, 38, 42, 0.78);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  z-index: 7;
+  opacity: 0;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.instagram-post_card.is-active .instagram-reel_view-link {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.instagram-reel_view-link:hover {
+  background: #0d9488;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.instagram-reel_view-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
 .instagram-reel_play-badge {
   position: absolute;
   right: 14px;
@@ -11230,8 +11330,21 @@ html.lang-ar textarea {
   justify-content: center;
   box-shadow: 0 6px 16px rgba(5, 38, 42, 0.25);
   cursor: pointer;
-  z-index: 6;
-  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+  z-index: 7;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.instagram-post_card.is-active .instagram-reel_play-badge {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.instagram-post_card.is-active.is-autoplay-blocked .instagram-reel_play-badge {
+  background: #0d9488;
+  color: #ffffff;
+  transform: scale(1.08);
 }
 
 .instagram-reel_play-badge:hover {
@@ -11284,10 +11397,10 @@ html.lang-ar textarea {
 
 @media (max-width: 1023px) {
   .instagram-reels_stage {
-    height: 390px;
+    height: 516px;
   }
   .instagram-post_card {
-    width: 270px;
+    width: 260px;
     border-radius: 20px;
   }
 }
@@ -11307,14 +11420,14 @@ html.lang-ar textarea {
     font-size: 0.88rem;
   }
   .instagram-reels_stage {
-    height: 365px;
+    height: min(496px, calc(68vw * 16 / 9 + 46px));
   }
   .instagram-reels_stage::before,
   .instagram-reels_stage::after {
     width: 24px;
   }
   .instagram-post_card {
-    width: min(260px, 70vw);
+    width: min(252px, 68vw);
     border-radius: 18px;
   }
   .instagram-reels_controls {
