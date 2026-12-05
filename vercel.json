@@ -226,8 +226,44 @@
       "destination": "/admin/leads.html"
     },
     {
+      "source": "/api/leads/session",
+      "destination": "/api/leads?route=session"
+    },
+    {
+      "source": "/api/leads/partial",
+      "destination": "/api/leads?route=partial"
+    },
+    {
+      "source": "/api/leads/withdraw",
+      "destination": "/api/leads?route=withdraw"
+    },
+    {
+      "source": "/api/leads/whatsapp-capture",
+      "destination": "/api/leads?route=whatsapp-capture"
+    },
+    {
+      "source": "/api/admin/login",
+      "destination": "/api/admin?route=login"
+    },
+    {
+      "source": "/api/admin/logout",
+      "destination": "/api/admin?route=logout"
+    },
+    {
+      "source": "/api/admin/me",
+      "destination": "/api/admin?route=me"
+    },
+    {
+      "source": "/api/admin/leads",
+      "destination": "/api/admin?route=leads"
+    },
+    {
+      "source": "/api/admin/export",
+      "destination": "/api/admin?route=export"
+    },
+    {
       "source": "/api/admin/leads/:id",
-      "destination": "/api/admin/lead-detail?id=:id"
+      "destination": "/api/admin?route=lead-detail&id=:id"
     }
   ]
 }

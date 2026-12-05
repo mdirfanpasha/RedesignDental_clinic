@@ -304,17 +304,17 @@ const server = http.createServer(async (req, res) => {
 
   // ── Lead Capture, Consent, Analytics & Admin API Routes ──────────────────
   const apiRouteMap = {
-    '/api/leads/session': './api/leads/session.js',
-    '/api/leads/partial': './api/leads/partial.js',
-    '/api/leads/withdraw': './api/leads/withdraw.js',
-    '/api/leads/whatsapp-capture': './api/leads/whatsapp-capture.js',
+    '/api/leads/session': './lib/handlers/leads/session.js',
+    '/api/leads/partial': './lib/handlers/leads/partial.js',
+    '/api/leads/withdraw': './lib/handlers/leads/withdraw.js',
+    '/api/leads/whatsapp-capture': './lib/handlers/leads/whatsapp-capture.js',
     '/api/international-enquiry': './api/international-enquiry.js',
     '/api/analytics/event': './api/analytics/event.js',
-    '/api/admin/login': './api/admin/login.js',
-    '/api/admin/logout': './api/admin/logout.js',
-    '/api/admin/me': './api/admin/me.js',
-    '/api/admin/leads': './api/admin/leads.js',
-    '/api/admin/export': './api/admin/export.js',
+    '/api/admin/login': './lib/handlers/admin/login.js',
+    '/api/admin/logout': './lib/handlers/admin/logout.js',
+    '/api/admin/me': './lib/handlers/admin/me.js',
+    '/api/admin/leads': './lib/handlers/admin/leads.js',
+    '/api/admin/export': './lib/handlers/admin/export.js',
   };
 
   if (apiRouteMap[reqPathOnly] || reqPathOnly.startsWith('/api/admin/leads/')) {
@@ -325,7 +325,7 @@ const server = http.createServer(async (req, res) => {
       if (reqPathOnly.startsWith('/api/admin/leads/')) {
         const idPart = reqPathOnly.slice('/api/admin/leads/'.length);
         req.params = { id: decodeURIComponent(idPart) };
-        const { default: handler } = await import('./api/admin/lead-detail.js');
+        const { default: handler } = await import('./lib/handlers/admin/lead-detail.js');
         await handler(req, wrapResponse(res));
       } else {
         const { default: handler } = await import(apiRouteMap[reqPathOnly]);
